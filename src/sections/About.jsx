@@ -1,0 +1,60 @@
+import Item from "@/components/Item";
+
+const items = [
+  {
+    number: "01",
+    title: "Creating a React project (Vite)",
+    description:
+      "Set up a modern React project using Vite and understand the basic project structure.",
+  },
+  {
+    number: "02",
+    title: "React fundamentals",
+    description:
+      "Learn components, JSX, props, state, and essential hooks to build dynamic UIs.",
+  },
+  {
+    number: "03",
+    title: "GSAP animation basics",
+    description:
+      "Learn GSAP core concepts such as from(), to(), stagger, and scroll-triggered animations inside React.",
+  },
+  {
+    number: "04",
+    title: "How to install Node.js",
+    description:
+      "Install Node.js correctly and learn how it powers JavaScript development tools.",
+  },
+  {
+    number: "05",
+    title: "Build a real-world demo",
+    description:
+      "Apply everything by building a small real-world project from scratch.",
+  },
+];
+
+export default function About() {
+  return (
+    <section className="w-full bg-gradient-to-b from-black to-gray-900 text-white py-24 min-h-screen flex flex-col justify-center ">
+      <div className="container mx-auto px-6">
+        {/* Title */}
+        <h2 className="text-4xl sm:text-5xl font-bold mb-16">
+          What we have
+          <span className="text-yellow-400"> learned</span>
+        </h2>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-14">
+          {items.map((item) => (
+            <Item
+              key={item.number}
+              number={item.number}
+              title={item.title}
+              description={item.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
