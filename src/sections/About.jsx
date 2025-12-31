@@ -1,4 +1,10 @@
 import Item from "@/components/Item";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const items = [
   {
@@ -34,17 +40,51 @@ const items = [
 ];
 
 export default function About() {
+  const titleRef = useRef(null);
+  const itemsRef = useRef(null);
+
+  useGSAP(() => {
+    gsap.from(titleRef.current, {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: titleRef.current,
+        start: "top 50%",
+        // scrub: true,
+        // markers: true,
+      },
+    });
+    gsap.from(itemsRef.current.children, {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      ease: "power3.out",
+      stagger: 0.5,
+      scrollTrigger: {
+        trigger: itemsRef.current,
+        start: "top 50%",
+        // scrub: true,
+        // markers: true,
+      },
+    });
+  }, []);
+
   return (
     <section className="w-full bg-gradient-to-b from-black to-gray-900 text-white py-24 min-h-screen flex flex-col justify-center ">
       <div className="container mx-auto px-6">
         {/* Title */}
-        <h2 className="text-4xl sm:text-5xl font-bold mb-16">
+        <h2 ref={titleRef} className="text-4xl sm:text-5xl font-bold mb-16">
           What we have
           <span className="text-yellow-400"> learned</span>
         </h2>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-14">
+        <div
+          ref={itemsRef}
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-14"
+        >
           {items.map((item) => (
             <Item
               key={item.number}
